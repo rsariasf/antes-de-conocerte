@@ -1,0 +1,12 @@
+
+/* V10 · auth mínimo de producción */
+.auth-simple-shell{min-height:100svh;display:grid;place-items:center;padding:24px;background:#fff8ef;color:#654030}
+.auth-simple-card{width:min(100%,560px);background:#fffdf9;border:1px solid #ead7c8;border-radius:28px;padding:34px;box-sizing:border-box;box-shadow:0 18px 50px rgba(76,48,34,.08)}
+.auth-simple-card h1{font:italic 44px/1.05 Georgia,serif;margin:8px 0 14px}
+.auth-simple-card>p{color:#8d6e5d;line-height:1.6}
+.auth-simple-card form{display:grid;gap:18px;margin:26px 0}
+.auth-simple-card label{font-weight:700}
+.auth-simple-card input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:14px;border:1px solid #ddcfc3;border-radius:14px;background:white;font:inherit}
+.auth-simple-mark{text-align:center;font:42px Georgia,serif;color:#e9878e}
+.auth-simple-message{padding:13px 15px;margin:15px 0;border-radius:13px;background:#fff0ee;color:#934a42}
+.auth-simple-message.success{background:#f1f6ec;color:#53684b}

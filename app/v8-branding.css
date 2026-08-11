@@ -1,0 +1,81 @@
+
+/* V8 · Branding público */
+:root {
+  --adc-bg:#fff8ef;
+  --adc-surface:#fffdf9;
+  --adc-ink:#654030;
+  --adc-muted:#9b7562;
+  --adc-primary:#e9878e;
+  --adc-secondary:#e9b458;
+  --adc-soft:#f8e5d7;
+  --adc-border:#ead7c8;
+}
+html { scroll-behavior:smooth; }
+body { margin:0; }
+.adc-hero{
+  position:relative; overflow:hidden; min-height:92svh;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; padding:72px 24px 54px; box-sizing:border-box;
+  color:var(--adc-ink); background:
+    radial-gradient(circle at 50% 10%, color-mix(in srgb,var(--adc-secondary) 12%,transparent), transparent 32%),
+    linear-gradient(180deg,var(--adc-bg),color-mix(in srgb,var(--adc-bg) 88%,white));
+}
+.adc-hero::after{
+  content:""; position:absolute; inset:auto 0 0; height:42px; opacity:.55;
+  background:radial-gradient(26px 12px at 26px 0,var(--adc-surface) 98%,transparent 100%) repeat-x;
+  background-size:52px 24px;
+}
+.adc-floating{position:absolute;font-size:28px;color:var(--adc-secondary);opacity:.75;animation:adcFloat 4.5s ease-in-out infinite}
+.adc-floating-a{left:12%;top:18%}.adc-floating-b{right:12%;top:28%;animation-delay:-2s}
+@keyframes adcFloat{50%{transform:translateY(-9px) rotate(4deg)}}
+.adc-hero-art{width:168px;height:168px;position:relative;display:grid;place-items:center;margin-bottom:12px}
+.adc-motif-halo{position:absolute;width:138px;height:138px;border-radius:999px;background:var(--adc-soft);filter:blur(.2px)}
+.adc-theme-motif{position:relative;font-size:88px;filter:drop-shadow(0 12px 15px rgba(88,56,40,.08))}
+.adc-cover-image{width:154px;height:154px;object-fit:cover;border-radius:999px;border:8px solid color-mix(in srgb,var(--adc-surface) 88%,transparent);box-shadow:0 18px 45px rgba(73,48,36,.12)}
+.adc-eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:12px;color:var(--adc-primary);margin:8px 0 14px}
+.adc-display{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(48px,8vw,82px);line-height:.98;margin:0;letter-spacing:-.035em;max-width:900px}
+.adc-subtitle{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;color:var(--adc-primary);font-size:clamp(21px,3vw,31px);margin:24px 0 18px}
+.adc-welcome{max-width:690px;color:var(--adc-muted);font-size:18px;line-height:1.8;margin:0 auto}
+.adc-primary-button,.adc-gift-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  border-radius:16px;background:var(--adc-primary);color:white;font-weight:750;
+  padding:15px 24px;box-shadow:0 10px 28px color-mix(in srgb,var(--adc-primary) 20%,transparent);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.adc-primary-button{margin-top:30px}
+.adc-primary-button:hover,.adc-gift-button:hover{transform:translateY(-2px);box-shadow:0 14px 34px color-mix(in srgb,var(--adc-primary) 28%,transparent)}
+.adc-scroll-cue{margin-top:36px;color:var(--adc-muted);font-size:24px}
+
+.adc-gifts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.adc-gift-card{background:var(--adc-surface);border:1px solid var(--adc-border);border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(72,48,35,.06);transition:transform .2s ease}
+.adc-gift-card:hover{transform:translateY(-3px)}
+.adc-gift-media{height:250px;background:var(--adc-soft);position:relative;display:grid;place-items:center;overflow:hidden}
+.adc-gift-media img{width:100%;height:100%;object-fit:cover}
+.adc-product-placeholder{font-family:Georgia,serif;font-size:64px;color:var(--adc-primary);opacity:.55}
+.adc-complete-badge{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);padding:8px 11px;border-radius:999px;font-size:12px;color:var(--adc-ink);backdrop-filter:blur(6px)}
+.adc-gift-body{padding:20px}
+.adc-category-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;color:var(--adc-primary)}
+.adc-gift-body h3{font-family:Georgia,serif;font-size:26px;color:var(--adc-ink);margin:7px 0 9px}
+.adc-gift-body p{color:var(--adc-muted);line-height:1.6;margin:0 0 16px}
+.adc-meta-row{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--adc-ink);border-top:1px solid var(--adc-border);padding-top:14px}
+.adc-priority{font-size:11px;border-radius:999px;padding:6px 9px;background:var(--adc-soft)}
+.adc-reference-link{display:inline-block;margin-top:14px;color:var(--adc-muted);font-size:13px}
+.adc-gift-button{width:100%;box-sizing:border-box;margin-top:16px}
+.adc-loved-state,.adc-remaining{margin-top:15px;text-align:center;border-radius:13px;padding:12px;background:var(--adc-soft);color:var(--adc-ink);font-size:13px}
+.adc-remaining{background:transparent;border:1px dashed var(--adc-border);padding:9px}
+
+.adc-theme-little_forest .adc-motif-halo{border-radius:48% 52% 44% 56%}
+.adc-theme-among_clouds .adc-motif-halo{filter:blur(8px);opacity:.7}
+.adc-theme-dream_garden .adc-motif-halo{background:radial-gradient(circle,var(--adc-soft),transparent 70%)}
+.adc-theme-little_adventure .adc-theme-motif{transform:rotate(-3deg)}
+.adc-theme-first_stars .adc-hero{background-image:radial-gradient(var(--adc-secondary) 1px,transparent 1px)}
+@media(max-width:720px){
+  .adc-hero{min-height:88svh;padding:54px 20px 46px}
+  .adc-hero-art{width:142px;height:142px}.adc-motif-halo{width:120px;height:120px}.adc-theme-motif{font-size:76px}
+  .adc-welcome{font-size:16px;line-height:1.7}
+  .adc-gifts-grid{grid-template-columns:1fr;gap:16px}
+  .adc-gift-media{height:220px}
+  .adc-gift-card{border-radius:20px}
+  .adc-display{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.adc-floating{animation:none}}
