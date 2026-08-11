@@ -20,13 +20,13 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
       style={paletteStyle(settings.palette)}
     >
       <PublicHero
-        theme={settings.theme as any}
-        palette={settings.palette as any}
-        title={settings.pageTitle}
-        subtitle={settings.subtitle}
-        welcome={settings.welcomeText}
-        coverUrl={settings.heroImagePath}
-      />
+  theme={settings.theme as any}
+  palette={settings.palette as any}
+  title={settings.pageTitle ?? "Antes de conocerte"}
+  subtitle={settings.subtitle ?? ""}
+  welcome={settings.welcomeText ?? ""}
+  coverUrl={settings.heroImagePath}
+/>
 
       <section className="importance">
         <span className="section-heart">♡</span>
