@@ -85,6 +85,7 @@ export default async function PortalPage() {
           <a href="#productos">Productos</a>
           <a href="#reservas">Reservas</a>
           <a href="#capsula">💌 Para cuando puedas leerlos</a>
+          <Link href="/portal/libro">📖 Libro para el futuro</Link>
         </nav>
         <form action={logout}><button className="sidebar-logout" type="submit">Cerrar sesión</button></form>
       </aside>
@@ -184,6 +185,30 @@ export default async function PortalPage() {
                 </article>
               );
             })}
+          </div>
+        </section>
+
+        <section className="portal-section" id="libro">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">Recuerdo imprimible</span>
+              <h2>📖 Libro para el futuro</h2>
+            </div>
+            <span>{approvedMessages} mensaje{approvedMessages === 1 ? "" : "s"} aprobado{approvedMessages === 1 ? "" : "s"}</span>
+          </div>
+
+          <p className="section-intro">
+            Reuní los mensajes aprobados de la cápsula en un libro para conservar,
+            imprimir o guardar como PDF.
+          </p>
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Link className="button primary" href="/portal/libro">
+              Ver y preparar el libro
+            </Link>
+            <Link className="button secondary" href="/portal/libro/imprimir">
+              Versión imprimible / PDF
+            </Link>
           </div>
         </section>
 
