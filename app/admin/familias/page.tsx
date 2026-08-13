@@ -1,69 +1,88 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
+
+function statusLabel(status: string) {
+  if (status === "active") return "Activa";
+  if (status === "suspended") return "Pausada";
+  if (status === "archived") return "Archivada";
+  return status;
+}
 
 export default async function FamiliasAdminPage() {
   const supabase = await createClient();
+  const { data: claimsData } = await supabase.auth.getClaims();
+  if (!claimsData?.claims?.sub) redirect("/login");
 
-  const { data: families, error } = await supabase.rpc("admin_list_families");
+  const { data, error } = await supabase.rpc("admin_family_overview");
+  const families = Array.isArray(data) ? data : [];
 
   return (
-    <main style={{maxWidth:980,margin:"48px auto",padding:"0 20px",fontFamily:"system-ui"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:16,flexWrap:"wrap"}}>
+    <main className="families-admin-shell">
+      <header className="families-admin-head">
         <div>
-          <h1 style={{fontFamily:"Georgia,serif",fontSize:42,margin:0}}>Familias</h1>
-          <p style={{color:"#6f6259"}}>Clientes y espacios creados en Antes de conocerte.</p>
+          <span className="eyebrow">Administración de plataforma</span>
+          <h1>Familias</h1>
+          <p>Clientes y espacios creados en Antes de conocerte.</p>
         </div>
-
-        <Link
-          href="/admin/familias/nueva"
-          style={{
-            padding:"12px 16px",
-            border:"1px solid #cbb9a8",
-            borderRadius:12,
-            textDecoration:"none",
-            color:"#633b2c"
-          }}
-        >
-          ＋ Nueva familia
-        </Link>
-      </div>
+        <Link className="button primary" href="/admin/familias/nueva">＋ Nueva familia</Link>
+      </header>
 
       {error ? (
-        <div style={{
-          marginTop:24,
-          padding:16,
-          border:"1px solid #e7b7b0",
-          background:"#fff1ef",
-          borderRadius:14,
-          color:"#9e3e37"
-        }}>
-          No pudimos cargar las familias. {error.message}
-        </div>
+        <div className="admin-alert error">No pudimos cargar las familias. {error.message}</div>
       ) : null}
 
-      <div style={{display:"grid",gap:12,marginTop:28}}>
-        {(families || []).map((f:any) => (
-          <div
-            key={f.id}
-            style={{
-              padding:18,
-              border:"1px solid #eadfd5",
-              borderRadius:16,
-              background:"#fffaf5"
-            }}
-          >
-            <strong>{f.name}</strong>
+      <section className="families-overview-stats">
+        <div><strong>{families.length}</strong><span>familias</span></div>
+        <div><strong>{families.filter((f: any) => f.status === "active").length}</strong><span>activas</span></div>
+        <div><strong>{families.reduce((s: number, f: any) => s + Number(f.reservations || 0), 0)}</strong><span>reservas</span></div>
+        <div><strong>{families.reduce((s: number, f: any) => s + Number(f.messages || 0), 0)}</strong><span>mensajes</span></div>
+      </section>
 
-            <div style={{color:"#75685f",marginTop:6}}>
-              {f.plan} · {f.status}
+      <section className="families-table-wrap">
+        <div className="families-table families-table-header">
+          <span>Familia</span>
+          <span>Plan / Estado</span>
+          <span>Actividad</span>
+          <span>Responsable</span>
+          <span></span>
+        </div>
+
+        {families.map((family: any) => (
+          <article className="families-table family-row" key={family.id}>
+            <div>
+              <strong>{family.name}</strong>
+              <small>/{family.slug}</small>
             </div>
 
-            <div style={{marginTop:8}}>
-              <Link href={`/f/${f.slug}`}>Ver página pública →</Link>
+            <div className="family-plan-status">
+              <span className="family-chip">{family.plan === "essential" ? "Esencial" : "Personalizado"}</span>
+              <span className={`family-status status-${family.status}`}>{statusLabel(family.status)}</span>
             </div>
-          </div>
+
+            <div className="family-activity">
+              <span><b>{family.products}</b> regalos</span>
+              <span><b>{family.reservations}</b> reservas</span>
+              <span><b>{family.messages}</b> mensajes</span>
+            </div>
+
+            <div className="family-owner">
+              {family.ownerEmail || <span className="muted">Sin responsable</span>}
+            </div>
+
+            <div className="family-row-actions">
+              <Link href={`/f/${family.slug}`} target="_blank">Página ↗</Link>
+              <Link className="button secondary small" href={`/admin/familias/${family.id}`}>Gestionar</Link>
+            </div>
+          </article>
         ))}
-      </div>
+
+        {families.length === 0 && !error ? (
+          <div className="empty-state">Todavía no hay familias creadas.</div>
+        ) : null}
+      </section>
     </main>
   );
 }

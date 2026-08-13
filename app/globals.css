@@ -231,3 +231,52 @@ body { margin:0; }
 .auth-simple-mark{text-align:center;font:42px Georgia,serif;color:#e9878e}
 .auth-simple-message{padding:13px 15px;margin:15px 0;border-radius:13px;background:#fff0ee;color:#934a42}
 .auth-simple-message.success{background:#f1f6ec;color:#53684b}
+
+/* V10.1 · Gestión de familias */
+.families-admin-shell,.family-admin-detail{max-width:1180px;margin:48px auto;padding:0 22px;color:#654030}
+.families-admin-head,.family-detail-hero,.family-detail-topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.families-admin-head h1,.family-detail-hero h1{font:italic 48px/1.05 Georgia,serif;margin:5px 0 8px}
+.families-admin-head p,.family-detail-hero p{color:#8e715f;margin:0}
+.families-overview-stats,.family-detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.families-overview-stats>div,.family-detail-stats>div{background:#fffaf5;border:1px solid #ead9ca;border-radius:20px;padding:21px}
+.families-overview-stats strong,.family-detail-stats strong{display:block;font:italic 34px Georgia,serif}
+.families-overview-stats span,.family-detail-stats span{font-size:13px;color:#8d705e}
+.families-table-wrap{border:1px solid #eadfd5;border-radius:22px;overflow:hidden;background:#fffdf9}
+.families-table{display:grid;grid-template-columns:1.4fr 1.1fr 1.35fr 1.45fr 1.1fr;gap:16px;align-items:center;padding:16px 20px}
+.families-table-header{background:#faf3ec;color:#9a7965;font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.family-row{border-top:1px solid #eee1d6}
+.family-row strong,.family-row small{display:block}
+.family-row small{margin-top:4px;color:#a38775}
+.family-plan-status,.family-activity,.family-row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.family-activity{font-size:12px;color:#866a59}
+.family-chip,.family-status,.family-detail-badges span{padding:7px 10px;border-radius:999px;font-size:11px;background:#f7e9df}
+.status-active{background:#edf5e9;color:#50694b}.status-suspended{background:#fff2d9;color:#80641d}.status-archived{background:#eee;color:#666}
+.family-owner{font-size:13px;word-break:break-word}.muted{color:#a88e7e}
+.family-row-actions{justify-content:flex-end}.button.small{padding:8px 11px}
+.admin-alert{margin:20px 0;padding:13px 16px;border-radius:13px}.admin-alert.error{background:#fff0ee;color:#91463e}.admin-alert.success{background:#eef6e9;color:#50694b}
+.family-detail-topbar{margin-bottom:26px}
+.family-detail-links{display:flex;gap:12px}
+.family-detail-badges{display:flex;gap:10px;flex-wrap:wrap}
+.family-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.admin-card{background:#fffdf9;border:1px solid #eadfd5;border-radius:22px;padding:24px}
+.admin-card h2{font:30px Georgia,serif;margin:4px 0 0}
+.family-admin-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.family-admin-form.compact{margin-top:18px}
+.family-admin-form label{font-weight:700;font-size:13px}
+.family-admin-form input,.family-admin-form select{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:12px 13px;border:1px solid #ddcfc3;border-radius:12px;background:white;font:inherit}
+.family-admin-form button{align-self:end}
+.family-data-list{margin:18px 0 0}.family-data-list>div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid #eee2d8}.family-data-list dt{color:#a28370;font-size:12px}.family-data-list dd{margin:0}
+.admin-member-list,.admin-invite-list{display:grid;gap:9px;margin-top:18px}
+.admin-member-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#faf4ee}
+.admin-member-row strong,.admin-member-row small{display:block}.admin-member-row small{color:#9b7d69;margin-top:3px}
+.admin-member-row>span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9b7563}
+.admin-subheading{margin:24px 0 0;font:22px Georgia,serif}.admin-note{font-size:12px;color:#957765;line-height:1.6}
+.text-danger{border:0;background:transparent;color:#a34d45;cursor:pointer;text-decoration:underline}
+@media(max-width:900px){
+  .families-table-header{display:none}.families-table.family-row{grid-template-columns:1fr;gap:12px}.family-row-actions{justify-content:flex-start}
+  .family-admin-grid{grid-template-columns:1fr}.families-overview-stats,.family-detail-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .families-overview-stats,.family-detail-stats{grid-template-columns:1fr 1fr}
+  .family-admin-form{grid-template-columns:1fr}
+}
