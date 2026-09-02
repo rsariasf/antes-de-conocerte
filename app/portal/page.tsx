@@ -5,6 +5,7 @@ import { logout } from "@/app/login/actions";
 import { createProduct, setMessageStatus, updateProduct } from "./actions";
 import { PageCustomizer } from "@/components/PageCustomizer";
 import { MediaUploader } from "@/components/MediaUploader";
+import { paletteById, paletteStyle, themeById } from "@/lib/design-system";
 
 export const dynamic = "force-dynamic";
 
@@ -74,9 +75,11 @@ export default async function PortalPage() {
   const approvedMessages = messages.filter(message => message.status === "approved").length;
   const categoryMap = new Map(categories.map(c => [c.id, c]));
   const productMap = new Map(products.map(p => [p.id, p]));
+  const theme = themeById(settings?.theme ?? "sweet_wait");
+  const palette = paletteById(settings?.palette ?? "sunset");
 
   return (
-    <main className="portal-page">
+    <main className={`portal-page family-themed theme-${theme.id} palette-${palette.id}`} style={paletteStyle(palette.id)}>
       <aside className="sidebar">
         <div className="portal-brand">{settings?.page_title ?? "Antes de conocerte"}</div>
         <nav>
@@ -111,7 +114,7 @@ export default async function PortalPage() {
           <section className="portal-section customizer-section" id="mi-pagina">
             <div className="section-heading">
               <div><span className="eyebrow">Plan {family.plan === "essential" ? "Esencial" : "Personalizado"}</span><h2>🎨 Mi página</h2></div>
-              <span>{settings.theme} · {settings.palette}</span>
+              <span>{theme.name} · {palette.name}</span>
             </div>
             <p className="section-intro">Elegí la identidad de tu página y ajustá las palabras que van a leer familiares y amigos.</p>
             <PageCustomizer plan={family.plan} slug={family.slug} settings={settings} />

@@ -33,7 +33,7 @@ export function PageCustomizer({ plan, slug, settings }: Props) {
       <div className="customizer-layout">
         <div className="customizer-controls">
           <div className="config-block">
-            <div className="config-title"><span>1</span><div><strong>Elegí tu tema</strong><small>Las ilustraciones y detalles cambian; la experiencia se mantiene.</small></div></div>
+            <div className="config-title"><span>1</span><div><strong>Elegí tu tema</strong><small>El motivo se aplica a toda la página, el portal familiar, las tarjetas y los detalles.</small></div></div>
             <div className="theme-picker">
               {ESSENTIAL_THEMES.map(item => (
                 <button type="button" key={item.id} onClick={() => setThemeId(item.id)} className={`theme-choice${themeId === item.id ? " selected" : ""}`} aria-pressed={themeId === item.id}>
@@ -45,7 +45,7 @@ export function PageCustomizer({ plan, slug, settings }: Props) {
           </div>
 
           <div className="config-block">
-            <div className="config-title"><span>2</span><div><strong>Elegí tu paleta</strong><small>Se aplica a portada, botones, tarjetas y detalles.</small></div></div>
+            <div className="config-title"><span>2</span><div><strong>Elegí tu paleta</strong><small>La paleta se aplica a toda la experiencia: portada, secciones, portal, tarjetas, cápsula y cierre.</small></div></div>
             <div className="palette-picker">
               {ESSENTIAL_PALETTES.map(item => (
                 <button type="button" key={item.id} onClick={() => setPaletteId(item.id)} className={`palette-choice${paletteId === item.id ? " selected" : ""}`} aria-pressed={paletteId === item.id}>
@@ -87,7 +87,7 @@ export function PageCustomizer({ plan, slug, settings }: Props) {
             <span className="mini-cta">Descubrir nuestra lista ♡</span>
             <div className="mini-card"><i>{theme.emoji}</i><span><b>Un regalo especial</b><small>Lo vamos a necesitar</small></span></div>
           </div>
-          <p className="preview-help">La vista previa muestra la identidad general. Los productos y textos completos se ven en tu página pública.</p>
+          <p className="preview-help">La misma identidad se aplica a la página pública y al portal familiar.</p>
         </div>
       </div>
     </form>

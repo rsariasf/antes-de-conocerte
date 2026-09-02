@@ -280,3 +280,318 @@ body { margin:0; }
   .families-overview-stats,.family-detail-stats{grid-template-columns:1fr 1fr}
   .family-admin-form{grid-template-columns:1fr}
 }
+/* =========================================================
+   V11 · IDENTIDAD GLOBAL POR FAMILIA
+   Tema + paleta se aplican a página pública, portal,
+   tarjetas, cápsula, cierre y componentes administrativos.
+   ========================================================= */
+
+/* Motivos */
+.theme-aviator{--family-motif:"✈️";--family-detail:"☁️";--family-pattern:"✦"}
+.theme-dinosaurs{--family-motif:"🦕";--family-detail:"🌿";--family-pattern:"🐾"}
+.theme-sea_animals{--family-motif:"🐋";--family-detail:"🫧";--family-pattern:"🌊"}
+.theme-robots{--family-motif:"🤖";--family-detail:"⚙️";--family-pattern:"✦"}
+.theme-space{--family-motif:"🚀";--family-detail:"🪐";--family-pattern:"✦"}
+
+.theme-sweet_wait{--family-motif:"🧸";--family-detail:"☾";--family-pattern:"✦"}
+.theme-little_forest{--family-motif:"🦌";--family-detail:"🌿";--family-pattern:"🍃"}
+.theme-among_clouds{--family-motif:"☁️";--family-detail:"🌙";--family-pattern:"✦"}
+.theme-dream_garden{--family-motif:"🌼";--family-detail:"🦋";--family-pattern:"❀"}
+.theme-little_adventure{--family-motif:"🦒";--family-detail:"🌿";--family-pattern:"★"}
+.theme-first_stars{--family-motif:"🌙";--family-detail:"✦";--family-pattern:"★"}
+
+/* Raíz temática */
+.family-themed{
+  color:var(--adc-ink);
+  background:var(--adc-bg);
+}
+
+/* Página pública: todas las secciones comparten la paleta */
+.public-page.family-themed{
+  background:var(--adc-surface);
+  color:var(--adc-ink);
+}
+.public-page.family-themed .importance,
+.public-page.family-themed .catalog{
+  position:relative;
+  overflow:hidden;
+  background:var(--adc-surface);
+  color:var(--adc-ink);
+}
+.public-page.family-themed .importance::after,
+.public-page.family-themed .catalog::before{
+  content:var(--family-detail,"♡");
+  position:absolute;
+  color:var(--adc-primary);
+  opacity:.10;
+  font-size:76px;
+  pointer-events:none;
+}
+.public-page.family-themed .importance::after{right:5%;bottom:10%}
+.public-page.family-themed .catalog::before{left:4%;top:4%}
+.public-page.family-themed .importance h2,
+.public-page.family-themed .catalog h2,
+.public-page.family-themed .message-cta h2{
+  color:var(--adc-ink);
+}
+.public-page.family-themed .importance p,
+.public-page.family-themed .message-cta p{
+  color:var(--adc-muted);
+}
+.public-page.family-themed .section-heart,
+.public-page.family-themed .mail-icon,
+.public-page.family-themed .eyebrow{
+  color:var(--adc-primary);
+}
+.public-page.family-themed .message-cta{
+  position:relative;
+  overflow:hidden;
+  background:color-mix(in srgb,var(--adc-soft) 52%,var(--adc-surface));
+  border:1px solid var(--adc-border);
+  color:var(--adc-ink);
+}
+.public-page.family-themed .message-cta::after{
+  content:var(--family-motif,"♡");
+  position:absolute;
+  right:22px;
+  bottom:10px;
+  font-size:56px;
+  opacity:.08;
+}
+.public-page.family-themed .family-footer{
+  position:relative;
+  overflow:hidden;
+  color:var(--adc-ink);
+  background:
+    radial-gradient(circle at 12% 20%,color-mix(in srgb,var(--adc-surface) 35%,transparent),transparent 26%),
+    linear-gradient(135deg,var(--footer-a),var(--footer-b));
+}
+.public-page.family-themed .family-footer::before{
+  content:var(--family-motif,"♡");
+  display:block;
+  font-size:42px;
+  margin-bottom:12px;
+  opacity:.75;
+}
+.public-page.family-themed .category-pills span,
+.public-page.family-themed .category-pill-button{
+  background:color-mix(in srgb,var(--adc-soft) 58%,var(--adc-surface));
+  color:var(--adc-ink);
+  border-color:var(--adc-border);
+}
+
+/* Tarjetas públicas: la paleta elegida gobierna el 100% de la tarjeta */
+.family-themed .adc-gift-card{
+  background:var(--adc-surface);
+  border-color:var(--adc-border);
+  color:var(--adc-ink);
+}
+.family-themed .adc-gift-media{
+  background:
+    radial-gradient(circle at 20% 18%,color-mix(in srgb,var(--adc-primary) 10%,transparent),transparent 30%),
+    linear-gradient(145deg,var(--adc-soft),color-mix(in srgb,var(--adc-surface) 84%,var(--adc-soft)));
+}
+.family-themed .adc-product-placeholder{
+  position:relative;
+}
+.family-themed .adc-product-placeholder::before{
+  content:var(--family-motif,"♡");
+  position:absolute;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%) scale(1.75);
+  opacity:.10;
+  filter:grayscale(.15);
+}
+.family-themed .adc-placeholder-icon{position:relative;z-index:1}
+.family-themed .adc-priority,
+.family-themed .adc-loved-state{
+  background:color-mix(in srgb,var(--adc-soft) 72%,var(--adc-surface));
+}
+.family-themed .adc-complete-badge{
+  background:color-mix(in srgb,var(--adc-surface) 92%,transparent);
+  color:var(--adc-ink);
+}
+
+/* Portal familiar */
+.portal-page.family-themed{
+  min-height:100vh;
+  background:var(--adc-bg);
+  color:var(--adc-ink);
+}
+.portal-page.family-themed .sidebar{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--adc-primary) 22%,transparent),transparent 26%),
+    linear-gradient(180deg,var(--adc-ink),color-mix(in srgb,var(--adc-ink) 88%,black));
+  color:var(--adc-surface);
+}
+.portal-page.family-themed .sidebar::after{
+  content:var(--family-motif,"♡");
+  position:absolute;
+  right:-16px;
+  bottom:22px;
+  font-size:110px;
+  opacity:.07;
+  pointer-events:none;
+}
+.portal-page.family-themed .sidebar nav a,
+.portal-page.family-themed .sidebar nav b,
+.portal-page.family-themed .sidebar-logout{
+  color:var(--adc-surface);
+}
+.portal-page.family-themed .sidebar nav a:hover{
+  background:color-mix(in srgb,var(--adc-surface) 10%,transparent);
+}
+.portal-page.family-themed .dashboard{
+  background:
+    radial-gradient(circle at 95% 3%,color-mix(in srgb,var(--adc-secondary) 8%,transparent),transparent 24%),
+    var(--adc-bg);
+}
+.portal-page.family-themed .dashboard-head{
+  position:relative;
+}
+.portal-page.family-themed .dashboard-head::after{
+  content:var(--family-detail,"♡");
+  font-size:40px;
+  color:var(--adc-secondary);
+  opacity:.55;
+}
+.portal-page.family-themed .dashboard-head h1,
+.portal-page.family-themed .section-heading h2,
+.portal-page.family-themed .portal-section h3,
+.portal-page.family-themed .portal-details summary{
+  color:var(--adc-ink);
+}
+.portal-page.family-themed .dashboard-head p,
+.portal-page.family-themed .section-intro,
+.portal-page.family-themed .portal-media-block p{
+  color:var(--adc-muted);
+}
+.portal-page.family-themed .eyebrow{color:var(--adc-primary)}
+.portal-page.family-themed .stats>div,
+.portal-page.family-themed .portal-section,
+.portal-page.family-themed .panel{
+  background:var(--adc-surface);
+  border-color:var(--adc-border);
+  color:var(--adc-ink);
+}
+.portal-page.family-themed .portal-section{
+  position:relative;
+  overflow:hidden;
+}
+.portal-page.family-themed .portal-section::after{
+  content:var(--family-pattern,"✦");
+  position:absolute;
+  right:20px;
+  top:18px;
+  font-size:28px;
+  color:var(--adc-secondary);
+  opacity:.13;
+  pointer-events:none;
+}
+.portal-page.family-themed .portal-details,
+.portal-page.family-themed .reservation-admin-card,
+.portal-page.family-themed .capsule-card,
+.portal-page.family-themed .capsule-closed{
+  background:color-mix(in srgb,var(--adc-surface) 88%,var(--adc-soft));
+  border-color:var(--adc-border);
+  color:var(--adc-ink);
+}
+.portal-page.family-themed .portal-details summary{
+  background:color-mix(in srgb,var(--adc-soft) 38%,var(--adc-surface));
+}
+.portal-page.family-themed .admin-product-form input,
+.portal-page.family-themed .admin-product-form textarea,
+.portal-page.family-themed .admin-product-form select,
+.portal-page.family-themed .copy-fields input,
+.portal-page.family-themed .copy-fields textarea{
+  background:var(--adc-surface);
+  color:var(--adc-ink);
+  border-color:var(--adc-border);
+}
+.portal-page.family-themed .message-actions button{
+  background:var(--adc-surface);
+  color:var(--adc-ink);
+  border-color:var(--adc-border);
+}
+.portal-page.family-themed .message-actions button.active-choice{
+  background:var(--adc-primary);
+  color:white;
+  border-color:var(--adc-primary);
+}
+.portal-page.family-themed .secondary{
+  background:var(--adc-surface);
+  color:var(--adc-ink);
+  border-color:var(--adc-border);
+}
+.portal-page.family-themed .primary{
+  background:var(--adc-primary);
+  color:white;
+}
+.portal-page.family-themed .stats strong{color:var(--adc-ink)}
+.portal-page.family-themed .stats span,
+.portal-page.family-themed .reservation-admin-meta,
+.portal-page.family-themed .capsule-head small{
+  color:var(--adc-muted);
+}
+
+/* Selector de temas: los 5 nuevos quedan visualmente destacados sin bloquear los clásicos */
+.theme-choice{
+  position:relative;
+}
+.theme-choice:nth-child(-n+5)::after{
+  content:"NUEVO";
+  position:absolute;
+  top:8px;
+  right:8px;
+  padding:3px 6px;
+  border-radius:999px;
+  font-size:8px;
+  letter-spacing:.09em;
+  font-weight:800;
+  background:var(--pink);
+  color:white;
+}
+.theme-choice.selected{
+  border-color:var(--pink)!important;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--pink) 18%,transparent);
+}
+
+/* Mini preview también respeta el motivo elegido */
+.mini-page-preview{
+  position:relative;
+  overflow:hidden;
+}
+.mini-page-preview::after{
+  content:var(--family-pattern,"✦");
+  position:absolute;
+  right:14px;
+  bottom:10px;
+  opacity:.10;
+  font-size:42px;
+}
+.mini-page-preview.theme-aviator{--family-pattern:"✈️"}
+.mini-page-preview.theme-dinosaurs{--family-pattern:"🦕"}
+.mini-page-preview.theme-sea_animals{--family-pattern:"🐋"}
+.mini-page-preview.theme-robots{--family-pattern:"🤖"}
+.mini-page-preview.theme-space{--family-pattern:"🚀"}
+.mini-page-preview.theme-sweet_wait{--family-pattern:"🧸"}
+.mini-page-preview.theme-little_forest{--family-pattern:"🦌"}
+.mini-page-preview.theme-among_clouds{--family-pattern:"☁️"}
+.mini-page-preview.theme-dream_garden{--family-pattern:"🌼"}
+.mini-page-preview.theme-little_adventure{--family-pattern:"🦒"}
+.mini-page-preview.theme-first_stars{--family-pattern:"🌙"}
+
+/* Diferencias de personalidad entre motivos */
+.theme-aviator .adc-motif-halo{border-radius:52% 48% 60% 40%;transform:rotate(-8deg)}
+.theme-dinosaurs .adc-motif-halo{border-radius:44% 56% 48% 52%;background:color-mix(in srgb,var(--adc-soft) 74%,var(--adc-secondary))}
+.theme-sea_animals .adc-motif-halo{border-radius:45% 55% 60% 40% / 55% 42% 58% 45%;filter:blur(1px)}
+.theme-robots .adc-motif-halo{border-radius:30px;transform:rotate(4deg)}
+.theme-space .adc-motif-halo{background:radial-gradient(circle,var(--adc-soft) 0 50%,transparent 52%),radial-gradient(var(--adc-secondary) 1px,transparent 1px);background-size:auto,14px 14px}
+
+@media(max-width:760px){
+  .portal-page.family-themed .dashboard-head::after{display:none}
+  .public-page.family-themed .importance::after,
+  .public-page.family-themed .catalog::before{font-size:52px}
+}

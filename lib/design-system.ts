@@ -1,12 +1,20 @@
 import type { CSSProperties } from "react";
 
 export const ESSENTIAL_THEMES = [
-  { id: "sweet_wait", name: "Dulce Espera", emoji: "🧸", detail: "Osito, estrellas, luna y detalles suaves.", left: "☾", right: "★ ✦" },
-  { id: "little_forest", name: "Pequeño Bosque", emoji: "🦌", detail: "Ciervos, conejitos, hojas y elementos del bosque.", left: "🌿", right: "🍄 🌿" },
-  { id: "among_clouds", name: "Entre Nubes", emoji: "☁️", detail: "Nubes, lunas, estrellas y arcoíris pastel.", left: "🌙", right: "✨ 🌈" },
-  { id: "dream_garden", name: "Jardín de Sueños", emoji: "🌼", detail: "Flores silvestres, hojas y mariposas.", left: "🌷", right: "🦋 🌿" },
-  { id: "little_adventure", name: "Pequeña Aventura", emoji: "🦒", detail: "Animalitos amigos, aventura y naturaleza.", left: "🌿", right: "🐘 ⭐" },
-  { id: "first_stars", name: "Primeras Estrellas", emoji: "🌙", detail: "Constelaciones, estrellas y luna.", left: "✦", right: "⭐ ✧" },
+  // Nuevos motivos principales
+  { id: "aviator", name: "Aviador", emoji: "✈️", motif: "✈️", detail: "Avioncitos, nubes, rutas y estrellas.", left: "☁️", right: "✦ ☁️", eyebrow: "Un viaje está por comenzar", secondary: "☁️ ✦" },
+  { id: "dinosaurs", name: "Dinosaurios", emoji: "🦕", motif: "🦕", detail: "Dinosaurios bebés, huellitas y naturaleza.", left: "🌿", right: "🦖 🍃", eyebrow: "Una aventura de otro tiempo", secondary: "🌿 🦕" },
+  { id: "sea_animals", name: "Animales del mar", emoji: "🐋", motif: "🐋", detail: "Ballenas, peces, burbujas y olas suaves.", left: "🫧", right: "🐠 🌊", eyebrow: "Un pequeño mundo bajo el mar", secondary: "🫧 🌊" },
+  { id: "robots", name: "Robots", emoji: "🤖", motif: "🤖", detail: "Robots tiernos, engranajes y pequeñas estrellas.", left: "⚙️", right: "✨ ⚙️", eyebrow: "Pequeñas piezas, un amor enorme", secondary: "⚙️ ✨" },
+  { id: "space", name: "El espacio", emoji: "🚀", motif: "🚀", detail: "Astronautas, planetas, cohetes y constelaciones.", left: "🪐", right: "🌙 ✨", eyebrow: "Hasta el infinito y más allá", secondary: "🪐 ✨" },
+
+  // Motivos clásicos que ya estaban disponibles
+  { id: "sweet_wait", name: "Dulce Espera", emoji: "🧸", motif: "🧸", detail: "Osito, estrellas, luna y detalles suaves.", left: "☾", right: "★ ✦", eyebrow: "Una pequeña luz que ya ilumina nuestras vidas", secondary: "☾ ✦" },
+  { id: "little_forest", name: "Pequeño Bosque", emoji: "🦌", motif: "🦌", detail: "Ciervos, conejitos, hojas y elementos del bosque.", left: "🌿", right: "🍄 🌿", eyebrow: "Un pequeño rincón de naturaleza", secondary: "🌿 🍄" },
+  { id: "among_clouds", name: "Entre Nubes", emoji: "☁️", motif: "☁️", detail: "Nubes, lunas, estrellas y arcoíris pastel.", left: "🌙", right: "✨ 🌈", eyebrow: "Un sueño que empieza a tomar forma", secondary: "🌙 ✨" },
+  { id: "dream_garden", name: "Jardín de Sueños", emoji: "🌼", motif: "🌼", detail: "Flores silvestres, hojas y mariposas.", left: "🌷", right: "🦋 🌿", eyebrow: "Donde florece una nueva historia", secondary: "🌷 🦋" },
+  { id: "little_adventure", name: "Pequeña Aventura", emoji: "🦒", motif: "🦒", detail: "Animalitos amigos, aventura y naturaleza.", left: "🌿", right: "🐘 ⭐", eyebrow: "La aventura más linda está por comenzar", secondary: "🌿 ⭐" },
+  { id: "first_stars", name: "Primeras Estrellas", emoji: "🌙", motif: "🌙", detail: "Constelaciones, estrellas y luna.", left: "✦", right: "⭐ ✧", eyebrow: "Una pequeña luz que ya ilumina nuestras vidas", secondary: "✦ ⭐" },
 ] as const;
 
 export const ESSENTIAL_PALETTES = [
@@ -32,6 +40,7 @@ export function paletteById(id: string) {
 export function paletteStyle(id: string) {
   const palette = paletteById(id).vars;
   return {
+    // Variables históricas
     "--cream": palette.cream,
     "--paper": palette.paper,
     "--brown": palette.brown,
@@ -42,5 +51,15 @@ export function paletteStyle(id: string) {
     "--line": palette.line,
     "--footer-a": palette.footerA,
     "--footer-b": palette.footerB,
+
+    // Variables V8/V11. Ahora toda la experiencia usa la misma paleta.
+    "--adc-bg": palette.cream,
+    "--adc-surface": palette.paper,
+    "--adc-ink": palette.brown,
+    "--adc-muted": palette.muted,
+    "--adc-primary": palette.pink,
+    "--adc-secondary": palette.mustard,
+    "--adc-soft": palette.pinkSoft,
+    "--adc-border": palette.line,
   } as CSSProperties;
 }

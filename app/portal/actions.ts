@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { ESSENTIAL_PALETTES, ESSENTIAL_THEMES } from "@/lib/design-system";
 
 async function getMembership() {
   const supabase = await createClient();
@@ -97,8 +98,13 @@ export async function setMessageStatus(formData: FormData) {
   revalidatePath("/portal");
 }
 
-const ESSENTIAL_THEME_IDS = new Set(["sweet_wait", "little_forest", "among_clouds", "dream_garden", "little_adventure", "first_stars"]);
-const ESSENTIAL_PALETTE_IDS = new Set(["sunset", "cotton_forest", "april_sky", "petals", "honey_cinnamon", "lavender"]);
+const ESSENTIAL_THEME_IDS = new Set<string>(
+  ESSENTIAL_THEMES.map((theme) => theme.id)
+);
+
+const ESSENTIAL_PALETTE_IDS = new Set<string>(
+  ESSENTIAL_PALETTES.map((palette) => palette.id)
+);
 
 export async function updatePageSettings(formData: FormData) {
   const { supabase, membership } = await getMembership();

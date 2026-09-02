@@ -1,5 +1,4 @@
-
-import { THEME_META, PALETTES, ThemeKey, PaletteKey } from "@/lib-theme";
+import { paletteById, themeById } from "@/lib/design-system";
 
 export function PublicHero({
   theme,
@@ -9,32 +8,32 @@ export function PublicHero({
   welcome,
   coverUrl,
 }: {
-  theme: ThemeKey;
-  palette: PaletteKey;
+  theme: string;
+  palette: string;
   title: string;
   subtitle: string;
   welcome: string;
   coverUrl?: string | null;
 }) {
-  const t = THEME_META[theme] ?? THEME_META.sweet_wait;
-  const p = PALETTES[palette] ?? PALETTES.sunset;
+  const t = themeById(theme);
+  const p = paletteById(palette);
 
   return (
     <section
-      className={`adc-hero adc-theme-${theme}`}
+      className={`adc-hero adc-theme-${t.id} theme-${t.id}`}
       style={{
-        ["--adc-bg" as any]: p.bg,
-        ["--adc-surface" as any]: p.surface,
-        ["--adc-ink" as any]: p.ink,
-        ["--adc-muted" as any]: p.muted,
-        ["--adc-primary" as any]: p.primary,
-        ["--adc-secondary" as any]: p.secondary,
-        ["--adc-soft" as any]: p.soft,
-        ["--adc-border" as any]: p.border,
+        ["--adc-bg" as any]: p.vars.cream,
+        ["--adc-surface" as any]: p.vars.paper,
+        ["--adc-ink" as any]: p.vars.brown,
+        ["--adc-muted" as any]: p.vars.muted,
+        ["--adc-primary" as any]: p.vars.pink,
+        ["--adc-secondary" as any]: p.vars.mustard,
+        ["--adc-soft" as any]: p.vars.pinkSoft,
+        ["--adc-border" as any]: p.vars.line,
       }}
     >
-      <div className="adc-floating adc-floating-a">{t.secondary.split(" ")[0]}</div>
-      <div className="adc-floating adc-floating-b">{t.secondary.split(" ").slice(-1)}</div>
+      <div className="adc-floating adc-floating-a">{t.left}</div>
+      <div className="adc-floating adc-floating-b">{t.right}</div>
 
       <div className="adc-hero-art" aria-hidden>
         {coverUrl ? (
