@@ -10,6 +10,14 @@ type Category = {
   icon?: string | null;
 };
 
+function normalize(value?: string | null) {
+  return (value ?? "")
+    .trim()
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 export function GiftCatalog({
   categories,
   products,
@@ -19,21 +27,30 @@ export function GiftCatalog({
   products: PublicProduct[];
   slug: string;
 }) {
-  const [activeCategory, setActiveCategory] = useState<string>("Todos");
+  const [activeCategory, setActiveCategory] = useState<string>("__all__");
 
   const visibleProducts = useMemo(() => {
-    if (activeCategory === "Todos") return products;
-    return products.filter((product) => product.category === activeCategory);
+    if (activeCategory === "__all__") return products;
+
+    return products.filter(
+      (product) => normalize(product.category) === normalize(activeCategory)
+    );
   }, [activeCategory, products]);
 
   return (
     <>
-      <div className="category-pills" role="tablist" aria-label="Filtrar regalos por categoría">
+      <div
+        className="category-pills"
+        role="tablist"
+        aria-label="Filtrar regalos por categoría"
+      >
         <button
           type="button"
-          className={`category-pill-button ${activeCategory === "Todos" ? "is-active" : ""}`}
-          onClick={() => setActiveCategory("Todos")}
-          aria-pressed={activeCategory === "Todos"}
+          className={`category-pill-button ${
+            activeCategory === "__all__" ? "is-active" : ""
+          }`}
+          onClick={() => setActiveCategory("__all__")}
+          aria-pressed={activeCategory === "__all__"}
         >
           Todos
         </button>
@@ -42,7 +59,9 @@ export function GiftCatalog({
           <button
             key={category.id}
             type="button"
-            className={`category-pill-button ${activeCategory === category.name ? "is-active" : ""}`}
+            className={`category-pill-button ${
+              activeCategory === category.name ? "is-active" : ""
+            }`}
             onClick={() => setActiveCategory(category.name)}
             aria-pressed={activeCategory === category.name}
           >
@@ -52,7 +71,7 @@ export function GiftCatalog({
         ))}
       </div>
 
-      <div id="regalos" className="adc-gifts-grid">
+      <div id="regalos" className="adc-gifts-grid" aria-live="polite">
         {visibleProducts.length > 0 ? (
           visibleProducts.map((product) => (
             <GiftCard key={product.id} product={product} slug={slug} />

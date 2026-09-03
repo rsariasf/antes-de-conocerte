@@ -51,11 +51,10 @@ export function PublicHero({
       <p className="adc-subtitle">{subtitle}</p>
       <p className="adc-welcome">{welcome}</p>
 
-      <a className="adc-primary-button" href="#regalos">
+      <a className="adc-primary-button" href="#lista">
         Descubrir nuestra lista <span>♡</span>
       </a>
 
-      <div className="adc-scroll-cue">⌄</div>
     </section>
   );
 }

@@ -595,3 +595,169 @@ body { margin:0; }
   .public-page.family-themed .importance::after,
   .public-page.family-themed .catalog::before{font-size:52px}
 }
+/* =========================================================
+   V11.1 · Ajustes página pública, filtros y reserva temática
+   ========================================================= */
+
+/* El indicador inferior del hero ya fue eliminado del componente.
+   Esta regla evita que reaparezca si queda una copia antigua activa. */
+.adc-scroll-cue{display:none!important}
+
+/* CTA de mensaje ahora vive antes del catálogo */
+.message-cta-before-catalog{
+  margin-top:18px;
+  margin-bottom:18px;
+}
+
+/* Filtros realmente interactivos */
+.category-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:28px 0;
+}
+.category-pill-button{
+  appearance:none;
+  border:1px solid transparent;
+  background:color-mix(in srgb,var(--adc-soft) 58%,var(--adc-surface));
+  color:var(--adc-ink);
+  padding:11px 16px;
+  border-radius:999px;
+  font:inherit;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
+  white-space:nowrap;
+}
+.category-pill-button:hover{
+  transform:translateY(-1px);
+  border-color:var(--adc-border);
+}
+.category-pill-button.is-active{
+  background:var(--adc-primary);
+  color:white;
+  border-color:var(--adc-primary);
+  box-shadow:0 7px 18px color-mix(in srgb,var(--adc-primary) 20%,transparent);
+}
+.category-pill-button:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--adc-primary) 30%,transparent);
+  outline-offset:2px;
+}
+
+/* Imágenes cargadas por la familia */
+.adc-gift-media img,
+.product-image.has-photo img,
+.product-image.compact.has-photo img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+.product-image.compact{
+  overflow:hidden;
+}
+
+/* La página de reserva hereda tema/paleta de la familia */
+.form-page.family-themed{
+  background:
+    radial-gradient(circle at 90% 4%,color-mix(in srgb,var(--adc-secondary) 10%,transparent),transparent 24%),
+    var(--adc-bg);
+  color:var(--adc-ink);
+}
+.form-page.family-themed .form-shell{
+  background:var(--adc-surface);
+  border-color:var(--adc-border);
+  color:var(--adc-ink);
+}
+.form-page.family-themed .back-link,
+.form-page.family-themed h1,
+.form-page.family-themed h2,
+.form-page.family-themed label{
+  color:var(--adc-ink);
+}
+.form-page.family-themed .eyebrow{
+  color:var(--adc-primary);
+}
+.form-page.family-themed .selected-product small,
+.form-page.family-themed .selected-product p,
+.form-page.family-themed .field-help,
+.form-page.family-themed .optional-label,
+.form-page.family-themed .private-data-note,
+.form-page.family-themed .character-count{
+  color:var(--adc-muted);
+}
+.form-page.family-themed .product-image{
+  background:linear-gradient(
+    145deg,
+    var(--adc-soft),
+    color-mix(in srgb,var(--adc-surface) 82%,var(--adc-soft))
+  );
+}
+.form-page.family-themed .reservation-form input,
+.form-page.family-themed .reservation-form textarea{
+  background:var(--adc-surface);
+  border-color:var(--adc-border);
+  color:var(--adc-ink);
+}
+.form-page.family-themed .future-message{
+  border-color:var(--adc-border);
+}
+.form-page.family-themed .privacy-note{
+  background:color-mix(in srgb,var(--adc-secondary) 22%,var(--adc-surface));
+  color:var(--adc-ink);
+}
+.form-page.family-themed .reservation-success .success-mark{
+  background:var(--adc-soft);
+  color:var(--adc-primary);
+}
+.form-page.family-themed .thank-you-card{
+  background:color-mix(in srgb,var(--adc-soft) 38%,var(--adc-surface));
+  border-color:var(--adc-border);
+}
+.form-page.family-themed .button.primary{
+  background:var(--adc-primary);
+  color:white;
+}
+
+/* Nota informativa visible en cada reserva de producto */
+.reservation-important-note{
+  margin:-4px 0 26px;
+  padding:16px 18px;
+  border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--adc-secondary) 45%,var(--adc-border));
+  background:color-mix(in srgb,var(--adc-secondary) 15%,var(--adc-surface));
+  color:var(--adc-ink);
+  font-size:13px;
+  line-height:1.65;
+}
+.reservation-important-note strong{
+  color:var(--adc-primary);
+  letter-spacing:.04em;
+}
+
+/* El motivo de la familia también acompaña sutilmente la reserva */
+.reservation-themed .form-shell{
+  position:relative;
+  overflow:hidden;
+}
+.reservation-themed .form-shell::after{
+  content:var(--family-motif,"♡");
+  position:absolute;
+  right:18px;
+  top:72px;
+  font-size:62px;
+  opacity:.05;
+  pointer-events:none;
+}
+
+@media(max-width:720px){
+  .category-pills{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:5px;
+    scrollbar-width:none;
+  }
+  .category-pills::-webkit-scrollbar{display:none}
+  .category-pill-button{flex:0 0 auto}
+  .reservation-important-note{font-size:12.5px}
+}

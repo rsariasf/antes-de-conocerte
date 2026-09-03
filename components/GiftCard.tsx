@@ -10,13 +10,13 @@ const priorityLabel = {
 export function GiftCard({ product, slug }: { product: PublicProduct; slug: string }) {
   const remaining = Math.max(0, product.quantityNeeded - product.quantityReserved);
   const complete = remaining <= 0;
-  const hasRemoteImage = Boolean(product.imagePath && /^https?:\/\//i.test(product.imagePath));
+  const productImage = product.imagePath?.trim() || null;
 
   return (
     <article className={`adc-gift-card ${complete ? "is-complete" : ""}`}>
       <div className="adc-gift-media">
-        {hasRemoteImage ? (
-          <img src={product.imagePath!} alt={product.name} />
+        {productImage ? (
+          <img src={productImage} alt={product.name} />
         ) : (
           <div className="adc-product-placeholder">
             <span className="adc-placeholder-icon">{product.categoryIcon ?? "♡"}</span>
